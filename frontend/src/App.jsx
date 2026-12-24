@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import Navbar from "./components/Navbar";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
@@ -30,6 +31,7 @@ function App() {
           <Footer />
         </main>
       </div>
+      <SpeedInsights />
     </div>
   );
 }
