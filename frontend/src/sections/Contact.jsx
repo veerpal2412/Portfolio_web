@@ -49,7 +49,7 @@ const Contact = () => {
     setStatus({ type: "", message: "" });
 
     try {
-      const response = await fetch("https://portfoliowebbackend.vercel.app/api/contact", {
+      const response = await fetch("https://portfolio-backend-five-teal.vercel.app/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(contactData),
