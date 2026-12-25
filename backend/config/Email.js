@@ -6,10 +6,10 @@ const FROM_ADDRESS =
   process.env.RESEND_FROM || "Veerpal <onboarding@resend.dev>";
 const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL;
 
-// 👇 अपनी profile image ka public URL yahan daalein (ya env me PROFILE_IMAGE_URL set karein)
+// 👇 अपनी profile image ka public URL yahan daalein
 const PROFILE_IMAGE_URL =
   process.env.PROFILE_IMAGE_URL ||
-  "https://portfolio-web-nu-three-98.vercel.app/profile.png";
+  "https://portfolio-web-nu-three-98.vercel.app/veerpal.jpg";
 
 /**
  * Escape HTML special characters so visitor input can't inject markup.
@@ -132,12 +132,8 @@ Portfolio Contact Form
         100% { background-position: 0% 50%; }
       }
       @keyframes pulseGlow {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
+        0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
         50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
-      }
-      @keyframes slideUp {
-        0% { opacity: 0; transform: translateY(8px); }
-        100% { opacity: 1; transform: translateY(0); }
       }
       .animated-header {
         background-size: 200% 200% !important;
@@ -146,44 +142,39 @@ Portfolio Contact Form
       .pulse-btn {
         animation: pulseGlow 2s infinite;
       }
-      .slide-card {
-        animation: slideUp 0.5s ease both;
-      }
     </style>
   </head>
   <body style="margin:0;padding:0;background-color:#0b1120;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#0b1120 0%,#111827 55%,#1e1b4b 100%);padding:32px 16px;">
       <tr>
         <td align="center">
-          <!-- Main Square Container -->
-          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:2px;overflow:hidden;border:1px solid #334155;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
 
-            <!-- Top Color Accent -->
+          <!-- Main Square Container -->
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:4px;overflow:hidden;border:1px solid #1e293b;box-shadow:0 24px 60px rgba(0,0,0,0.5);">
+
+            <!-- Top Accent Bar -->
             <tr>
-              <td style="height:6px;line-height:6px;font-size:0;background:linear-gradient(90deg,${theme.headerFrom},${theme.headerTo});">&nbsp;</td>
+              <td style="height:5px;line-height:5px;font-size:0;background:linear-gradient(90deg,${theme.headerFrom},${theme.headerTo});">&nbsp;</td>
             </tr>
 
-            <!-- Header with Side Profile Image -->
+            <!-- Header with Circular Avatar -->
             <tr>
-              <td class="animated-header" style="background:linear-gradient(135deg, ${theme.headerFrom} 0%, ${theme.headerTo} 100%);padding:24px 26px;">
+              <td class="animated-header" style="background:linear-gradient(135deg, ${theme.headerFrom} 0%, ${theme.headerTo} 100%);padding:24px 28px;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                   <tr>
-                    <!-- Left: Square Profile Image -->
-                    <td width="76" valign="middle" style="padding-right:18px;">
+                    <td width="76" valign="middle" style="padding-right:16px;">
                       <img src="${PROFILE_IMAGE_URL}"
                            alt="Veerpal"
-                           width="68"
-                           height="68"
-                           style="display:block;width:68px;height:68px;object-fit:cover;border-radius:2px;border:2px solid #ffffff;background:#0f172a;" />
+                           width="64"
+                           height="64"
+                           style="display:block;width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid rgba(255,255,255,0.9);background:#0f172a;" />
                     </td>
-
-                    <!-- Right: Branding + Badge -->
                     <td valign="middle">
-                      <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:rgba(255,255,255,0.92);text-transform:uppercase;">
+                      <div style="font-size:12px;font-weight:800;letter-spacing:1.2px;color:#ffffff;text-transform:uppercase;">
                         VEERPAL • SOFTWARE DEVELOPER
                       </div>
-                      <div style="margin-top:6px;">
-                        <span style="display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;color:#ffffff;background:rgba(0,0,0,0.25);padding:5px 10px;border-radius:2px;border:1px solid rgba(255,255,255,0.45);">
+                      <div style="margin-top:8px;">
+                        <span style="display:inline-block;font-size:11px;font-weight:800;letter-spacing:0.8px;color:#ffffff;background:rgba(0,0,0,0.22);padding:5px 10px;border-radius:2px;border:1px solid rgba(255,255,255,0.4);">
                           ${theme.emoji} ${escapeHtml(theme.label)} INQUIRY
                         </span>
                       </div>
@@ -204,10 +195,10 @@ Portfolio Contact Form
 
             <!-- Body -->
             <tr>
-              <td style="padding:24px 26px 10px;background:#ffffff;">
+              <td style="padding:24px 28px 12px;background:#ffffff;">
 
-                <!-- Visitor Details: Square Cards -->
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="slide-card">
+                <!-- Visitor Details: Clean Square Cards -->
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid ${theme.accent};border-radius:2px;">
                       <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:#64748b;text-transform:uppercase;">FROM</div>
@@ -232,8 +223,8 @@ Portfolio Contact Form
                   </tr>
                 </table>
 
-                <!-- Message Box (Square) -->
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="slide-card" style="margin-top:18px;">
+                <!-- Message Box -->
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:18px;">
                   <tr>
                     <td style="padding:18px;background:#f8fafc;border:1px solid ${theme.badgeBorder};border-radius:2px;">
                       <div style="font-size:10px;font-weight:800;letter-spacing:1.2px;color:${theme.badgeText};text-transform:uppercase;margin-bottom:10px;">
@@ -246,7 +237,7 @@ Portfolio Contact Form
                   </tr>
                 </table>
 
-                <!-- Priority Tag + CTA (Square) -->
+                <!-- Priority + CTA -->
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;">
                   <tr>
                     <td style="padding-bottom:14px;">
@@ -259,28 +250,27 @@ Portfolio Contact Form
                     <td align="left">
                       <a href="mailto:${escapeHtml(email)}?subject=${encodeURIComponent(`Re: ${subject}`)}"
                          class="pulse-btn"
-                         style="display:inline-block;padding:13px 28px;background:linear-gradient(135deg,${theme.headerFrom} 0%,${theme.headerTo} 100%);color:#ffffff;border-radius:2px;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:0.5px;">
+                         style="display:inline-block;padding:13px 26px;background:linear-gradient(135deg,${theme.headerFrom} 0%,${theme.headerTo} 100%);color:#ffffff;border-radius:2px;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:0.5px;">
                         ↩️ REPLY TO ${escapeHtml(name).toUpperCase()}
                       </a>
                     </td>
                   </tr>
                 </table>
 
-                <div style="height:20px;line-height:20px;font-size:0;">&nbsp;</div>
               </td>
             </tr>
 
-            <!-- Footer with Small Image Side -->
+            <!-- Clean Footer with Small Circular Avatar -->
             <tr>
-              <td style="padding:16px 26px;background:#0f172a;color:#cbd5e1;">
+              <td style="padding:16px 28px;background:#0f172a;color:#cbd5e1;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                   <tr>
                     <td width="44" valign="middle" style="padding-right:12px;">
                       <img src="${PROFILE_IMAGE_URL}"
                            alt="Veerpal"
-                           width="36"
-                           height="36"
-                           style="display:block;width:36px;height:36px;object-fit:cover;border-radius:2px;border:1px solid #475569;" />
+                           width="34"
+                           height="34"
+                           style="display:block;width:34px;height:34px;object-fit:cover;border-radius:50%;border:1px solid #475569;" />
                     </td>
                     <td valign="middle">
                       <div style="font-size:12px;font-weight:700;color:#ffffff;">Veerpal</div>
@@ -356,22 +346,23 @@ Software Developer
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#0b1120 0%,#1e1b4b 100%);padding:32px 16px;">
       <tr>
         <td align="center">
-          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:2px;overflow:hidden;border:1px solid #334155;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
+
+          <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:4px;overflow:hidden;border:1px solid #1e293b;box-shadow:0 24px 60px rgba(0,0,0,0.5);">
             <tr>
-              <td style="height:6px;line-height:6px;font-size:0;background:linear-gradient(90deg,#3b82f6,#8b5cf6,#ec4899);">&nbsp;</td>
+              <td style="height:5px;line-height:5px;font-size:0;background:linear-gradient(90deg,#3b82f6,#8b5cf6,#ec4899);">&nbsp;</td>
             </tr>
 
-            <!-- Header with Side Profile Image -->
+            <!-- Header with Circular Avatar -->
             <tr>
-              <td class="animated-header" style="background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 60%,#ec4899 100%);padding:24px 26px;">
+              <td class="animated-header" style="background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 60%,#ec4899 100%);padding:24px 28px;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                   <tr>
                     <td width="72" valign="middle" style="padding-right:16px;">
                       <img src="${PROFILE_IMAGE_URL}"
                            alt="Veerpal"
-                           width="64"
-                           height="64"
-                           style="display:block;width:64px;height:64px;object-fit:cover;border-radius:2px;border:2px solid #ffffff;background:#0f172a;" />
+                           width="60"
+                           height="60"
+                           style="display:block;width:60px;height:60px;object-fit:cover;border-radius:50%;border:2px solid rgba(255,255,255,0.9);background:#0f172a;" />
                     </td>
                     <td valign="middle">
                       <h1 style="margin:0;font-size:20px;font-weight:800;color:#ffffff;">
@@ -388,7 +379,7 @@ Software Developer
 
             <!-- Body -->
             <tr>
-              <td style="padding:24px 26px;font-size:14px;line-height:1.7;color:#1e293b;">
+              <td style="padding:24px 28px;font-size:14px;line-height:1.7;color:#1e293b;">
                 <p style="margin:0 0 12px;">Hello <strong>${escapeHtml(name)}</strong>,</p>
                 <p style="margin:0 0 18px;">
                   Thank you for contacting me through my portfolio website.
@@ -396,7 +387,7 @@ Software Developer
                   <strong style="color:#7c3aed;">${replyWindow}</strong>.
                 </p>
 
-                <!-- Message Card (Square) -->
+                <!-- Message Card -->
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="padding:16px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #8b5cf6;border-radius:2px;font-size:13px;color:#334155;">
