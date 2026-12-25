@@ -3,8 +3,6 @@ import { useState } from "react";
 import {
   FaEnvelope,
   FaCopy,
-  FaUsers,
-  FaCode,
   FaExternalLinkAlt,
   FaPaperPlane,
   FaCheckCircle,
@@ -20,18 +18,18 @@ const Contact = () => {
 
   const email = "veerpal7267@gmail.com";
 
-  // Copy Email Address
+  // Copy email address to clipboard
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch (error) {
+    } catch {
       window.location.href = `mailto:${email}`;
     }
   };
 
-  // Handle Contact Form Submission
+  // Handle contact form submission
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -39,36 +37,43 @@ const Contact = () => {
     const formData = new FormData(form);
 
     const contactData = {
-      name: formData.get("name").trim(),
-      email: formData.get("email").trim(),
-      subject: formData.get("subject").trim(),
-      message: formData.get("message").trim(),
+      name: (formData.get("name") || "").trim(),
+      email: (formData.get("email") || "").trim(),
+      subject: (formData.get("subject") || "").trim(),
+      message: (formData.get("message") || "").trim(),
     };
 
     setLoading(true);
     setStatus({ type: "", message: "" });
 
     try {
-      const response = await fetch("https://portfolio-backend-five-teal.vercel.app", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(contactData),
-      });
+      const response = await fetch(
+        "https://portfolio-backend-five-teal.vercel.app/api/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(contactData),
+        }
+      );
 
-      const data = await response.json();
+      const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Failed to send message.");
+        throw new Error(result.message || "Failed to send message");
       }
 
-      setStatus({ type: "success", message: data.message });
+      setStatus({
+        type: "success",
+        message: result.message || "Your message has been sent successfully!",
+      });
       form.reset();
     } catch (error) {
       console.error("Contact Form Error:", error);
       setStatus({
         type: "error",
-        message:
-          error.message || "Something went wrong. Please try again.",
+        message: error.message || "Something went wrong. Please try again.",
       });
     } finally {
       setLoading(false);
@@ -80,14 +85,14 @@ const Contact = () => {
       id="contact"
       className="relative isolate min-h-screen overflow-hidden border-t border-slate-200 bg-slate-50 text-slate-900 transition-colors duration-300 dark:border-[#1d293e] dark:bg-[#0d1423] dark:text-white"
     >
-      {/* Background Glow Effects */}
+      {/* Background glow effects */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute -left-[180px] -top-[180px] h-[500px] w-[500px] rounded-full bg-blue-500/[0.10] opacity-0 blur-[130px] dark:opacity-100" />
         <div className="absolute -bottom-[200px] -right-[150px] h-[500px] w-[500px] rounded-full bg-indigo-500/[0.08] opacity-0 blur-[140px] dark:opacity-100" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1088px] px-[18px] py-[65px] min-[851px]:px-7 min-[851px]:py-[85px] min-[1150px]:px-0">
-        {/* Top Heading */}
+        {/* Top heading */}
         <div className="mb-[45px] max-w-[600px]">
           <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/5 px-3 py-1 text-[11px] font-semibold text-emerald-600 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300">
             <span className="relative flex h-2 w-2">
@@ -110,11 +115,11 @@ const Contact = () => {
           </p>
         </div>
 
-        {/* Main Contact Layout */}
+        {/* Main contact layout */}
         <div className="grid grid-cols-1 items-start gap-[35px] min-[851px]:grid-cols-[0.85fr_1.15fr] min-[851px]:gap-[48px]">
           {/* ===================== LEFT COLUMN ===================== */}
           <div className="space-y-[18px]">
-            {/* Direct Email Card */}
+            {/* Direct email card */}
             <div className="rounded-[13px] border border-slate-200 bg-white p-[18px] shadow-sm transition-shadow hover:shadow-md dark:border-[#1c293d] dark:bg-[#0d1423]">
               <div className="mb-[12px] flex items-center gap-2">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/10 text-blue-500">
@@ -130,7 +135,7 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Email Address Row */}
+              {/* Email address row */}
               <div className="flex h-[50px] items-center justify-between gap-3 rounded-[8px] border border-slate-200 bg-slate-50 px-[12px] dark:border-[#1c293d] dark:bg-[#080d19]">
                 <span className="break-all text-[12px] font-semibold text-slate-800 dark:text-white">
                   {email}
@@ -157,7 +162,7 @@ const Contact = () => {
                 </button>
               </div>
 
-              {/* Open in Mail */}
+              {/* Open in mail */}
               <a
                 href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=Portfolio%20Inquiry`}
                 target="_blank"
@@ -169,7 +174,7 @@ const Contact = () => {
               </a>
             </div>
 
-            {/* Social Links */}
+            {/* Social links */}
             <div className="grid grid-cols-2 gap-[12px]">
               {/* LinkedIn */}
               <a
@@ -218,7 +223,7 @@ const Contact = () => {
               </a>
             </div>
 
-            {/* Response Time Hint */}
+            {/* Response time hint */}
             <div className="flex items-start gap-3 rounded-[12px] border border-dashed border-slate-300 bg-slate-100/50 p-[14px] dark:border-[#1c293d] dark:bg-[#0a1120]">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-500">
                 <FaPaperPlane className="text-[12px]" />
@@ -239,7 +244,7 @@ const Contact = () => {
             {/* Gradient accent bar */}
             <div className="absolute left-0 top-6 h-12 w-[3px] rounded-r-full bg-gradient-to-b from-blue-500 to-indigo-500" />
 
-            {/* Form Heading */}
+            {/* Form heading */}
             <h3 className="text-[20px] font-bold text-slate-900 dark:text-white">
               Send a Message
             </h3>
@@ -247,9 +252,9 @@ const Contact = () => {
               Fill out the form and I&apos;ll get back to you.
             </p>
 
-            {/* Contact Form */}
+            {/* Contact form */}
             <form onSubmit={handleSubmit} className="mt-[24px]">
-              {/* Name and Email */}
+              {/* Name and email */}
               <div className="grid grid-cols-1 gap-[16px] min-[521px]:grid-cols-2">
                 <div>
                   <label
@@ -288,7 +293,7 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Subject Field */}
+              {/* Subject field */}
               <div className="mt-[18px]">
                 <label
                   htmlFor="contact-subject"
@@ -307,7 +312,7 @@ const Contact = () => {
                 />
               </div>
 
-              {/* Message Field */}
+              {/* Message field */}
               <div className="mt-[18px]">
                 <label
                   htmlFor="contact-message"
@@ -326,10 +331,11 @@ const Contact = () => {
                 />
               </div>
 
-              {/* Success / Error Message */}
+              {/* Success / error message */}
               {status.message && (
                 <div
-                  role="status"
+                  role={status.type === "success" ? "status" : "alert"}
+                  aria-live="polite"
                   className={`mt-[18px] flex items-start gap-2 rounded-[8px] px-[13px] py-[11px] text-[11px] font-medium ${
                     status.type === "success"
                       ? "border border-green-500/30 bg-green-500/10 text-green-600 dark:text-green-400"
@@ -345,7 +351,7 @@ const Contact = () => {
                 </div>
               )}
 
-              {/* Submit Button */}
+              {/* Submit button */}
               <button
                 type="submit"
                 disabled={loading}

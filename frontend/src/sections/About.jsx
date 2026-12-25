@@ -5,7 +5,7 @@ import {
   FaGraduationCap,
   FaArrowRight,
   FaBriefcase,
-  FaTrophy,
+  // FaTrophy,
   FaUsers,
   FaCode,
   FaRocket,
