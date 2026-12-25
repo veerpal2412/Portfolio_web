@@ -30,13 +30,13 @@ app.use(
   })
 );
 
-// Explicit preflight handler (Vercel serverless ke liye)
-app.options("*", cors());
+// ⚠️ app.options("*", cors()) REMOVED:
+// Express 5 (path-to-regexp v8) me "*" invalid hai aur Vercel pe PathError deta hai.
+// Upar wala cors() middleware preflight OPTIONS already handle karta hai.
 
 app.use(express.json({ limit: "1mb" }));
 
 // ---------- Routes ----------
-// Contact API (rate-limit + validation + honeypot sab contactRoutes me hai)
 app.use("/api/contact", contactRoutes);
 
 // Test route
@@ -72,20 +72,33 @@ app.use((err, req, res, next) => {
   });
 });
 
-// ---------- MongoDB connection ----------
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("MongoDB Connected Successfully!");
+// ---------- MongoDB connection (serverless-safe) ----------
+let isConnected = false;
 
-    const PORT = process.env.PORT || 5000;
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  })
-  .catch((error) => {
+const connectDB = async () => {
+  if (isConnected) return;
+  if (!process.env.MONGO_URI) {
+    console.warn("MONGO_URI not set — skipping DB connection");
+    return;
+  }
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    isConnected = true;
+    console.log("MongoDB Connected Successfully!");
+  } catch (error) {
     console.error("MongoDB Connection Error:", error.message);
-    process.exit(1);
+    // Vercel pe process.exit(1) mat karo — warna function crash ho jayega
+  }
+};
+
+connectDB();
+
+// Local pe hi listen karo; Vercel exported app ko directly invoke karta hai
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
   });
+}
 
 module.exports = app;
