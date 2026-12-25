@@ -1,58 +1,86 @@
-const express = require("express");
-const router = express.Router();
+﻿const express = require("express");
+const { rateLimit } = require("express-rate-limit");
+const { z } = require("zod");
 
-const Contact = require("../models/Contact");
 const sendContactEmail = require("../config/Email");
 
-router.post("/", async (req, res) => {
-  try {
-    const { name, email, subject, message } = req.body;
+const router = express.Router();
 
-    if (!name || !email || !subject || !message) {
-      return res.status(400).json({
-        success: false,
-        message: "All fields are required",
-      });
-    }
-
-    const newContact = new Contact({
-      name,
-      email,
-      subject,
-      message,
+// ---------- Rate limiting: 5 requests / 15 min / IP ----------
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res.status(429).json({
+      success: false,
+      code: "RATE_LIMITED",
+      message: "Too many messages. Please try again in 15 minutes.",
     });
+  },
+});
 
-    await newContact.save();
+// ---------- Validation schema ----------
+const contactSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(254),
+  subject: z.string().trim().min(3).max(200),
+  message: z.string().trim().min(10).max(5000),
+  website: z.string().optional(), // honeypot â€” should be empty
+});
 
-    console.log("Contact saved in MongoDB!");
+// ---------- POST /api/contact ----------
+router.post("/", contactLimiter, async (req, res) => {
+  // 1. Validate
+  const parsed = contactSchema.safeParse(req.body);
 
-    let notificationSent = false;
+  if (!parsed.success) {
+    const fieldErrors = parsed.error.flatten().fieldErrors;
+    const isEmailError = Boolean(fieldErrors.email);
 
-    try {
-      const emailResponse = await sendContactEmail(newContact);
+    return res.status(400).json({
+      success: false,
+      code: isEmailError ? "INVALID_EMAIL" : "INVALID_INPUT",
+      message: isEmailError
+        ? "Please enter a valid email address."
+        : "Please check your inputs and try again.",
+      errors: fieldErrors,
+    });
+  }
 
-      notificationSent = true;
+  const { name, email, subject, message, website } = parsed.data;
 
-      console.log("Email sent:", emailResponse.id);
-
-    } catch (emailError) {
-      console.error("Email Error:", emailError.message);
-    }
-
-    return res.status(201).json({
+  // 2. Honeypot â€” bot filled hidden field, pretend success
+  if (website && website.trim().length > 0) {
+    console.log("Honeypot triggered â€” dropping submission silently");
+    return res.json({
       success: true,
-      notificationSent,
-      message: notificationSent
-        ? "Your message has been sent successfully!"
-        : "Message saved, but email could not be sent.",
+      message: "Your message has been sent successfully!",
     });
+  }
 
+  // 3. Send emails
+  try {
+    const idempotencyKey = `${email}:${Date.now()}`;
+    const result = await sendContactEmail(
+      { name, email, subject, message },
+      { idempotencyKey }
+    );
+
+    return res.json({
+      success: true,
+      message: "Your message has been sent successfully!",
+      id: result?.id,
+    });
   } catch (error) {
-    console.error("Contact API Error:", error);
+    console.error("Contact route error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "Something went wrong. Please try again.",
+      code: "SEND_FAILED",
+      message:
+        "Couldn't send your message right now. Please email me directly at veerpal7267@gmail.com.",
     });
   }
 });

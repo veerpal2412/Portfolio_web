@@ -41,7 +41,18 @@ const Contact = () => {
       email: (formData.get("email") || "").trim(),
       subject: (formData.get("subject") || "").trim(),
       message: (formData.get("message") || "").trim(),
+      website: (formData.get("website") || "").trim(), // honeypot
     };
+
+    // Honeypot short-circuit (bot filled hidden field)
+    if (contactData.website) {
+      setStatus({
+        type: "success",
+        message: "Your message has been sent successfully!",
+      });
+      form.reset();
+      return;
+    }
 
     setLoading(true);
     setStatus({ type: "", message: "" });
@@ -54,14 +65,29 @@ const Contact = () => {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(contactData),
+          body: JSON.stringify({
+            name: contactData.name,
+            email: contactData.email,
+            subject: contactData.subject,
+            message: contactData.message,
+            website: contactData.website,
+          }),
         }
       );
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Failed to send message");
+        const errorMap = {
+          RATE_LIMITED: "Too many attempts. Please try again in 15 minutes.",
+          INVALID_INPUT: "Please check your inputs and try again.",
+          INVALID_EMAIL: "That email address doesn't look right.",
+          SEND_FAILED:
+            "Couldn't send right now. Please email me directly at veerpal7267@gmail.com.",
+        };
+        throw new Error(
+          errorMap[result.code] || result.message || "Failed to send message"
+        );
       }
 
       setStatus({
@@ -254,6 +280,29 @@ const Contact = () => {
 
             {/* Contact form */}
             <form onSubmit={handleSubmit} className="mt-[24px]">
+              {/* Honeypot field — hidden from humans, catches bots */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: "-9999px",
+                  width: "1px",
+                  height: "1px",
+                  overflow: "hidden",
+                }}
+              >
+                <label htmlFor="contact-website">
+                  Leave this field empty
+                </label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
               {/* Name and email */}
               <div className="grid grid-cols-1 gap-[16px] min-[521px]:grid-cols-2">
                 <div>
