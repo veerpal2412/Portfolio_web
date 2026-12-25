@@ -1,16 +1,13 @@
-
 const express = require("express");
 const router = express.Router();
 
 const Contact = require("../models/Contact");
-const sendContactEmail = require("../config/email");
+const sendContactEmail = require("../config/Email");
 
-// POST API - Save contact and send Gmail notification
 router.post("/", async (req, res) => {
   try {
     const { name, email, subject, message } = req.body;
 
-    // Validate required fields
     if (!name || !email || !subject || !message) {
       return res.status(400).json({
         success: false,
@@ -18,7 +15,6 @@ router.post("/", async (req, res) => {
       });
     }
 
-    // Save contact in MongoDB
     const newContact = new Contact({
       name,
       email,
@@ -30,7 +26,6 @@ router.post("/", async (req, res) => {
 
     console.log("Contact saved in MongoDB!");
 
-    // Send Gmail notification
     let notificationSent = false;
 
     try {
@@ -38,19 +33,18 @@ router.post("/", async (req, res) => {
 
       notificationSent = true;
 
-      console.log("Gmail notification sent:", emailResponse.messageId);
+      console.log("Email sent:", emailResponse.id);
 
     } catch (emailError) {
-      console.error("Email sending failed:", emailError.message);
+      console.error("Email Error:", emailError.message);
     }
 
-    // Send response
     return res.status(201).json({
       success: true,
       notificationSent,
       message: notificationSent
         ? "Your message has been sent successfully!"
-        : "Your message was saved, but email notification could not be sent.",
+        : "Message saved, but email could not be sent.",
     });
 
   } catch (error) {
